@@ -2,8 +2,13 @@ package org.local.edi.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import lombok.*;
 
 @Embeddable
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class ProductId {
     @Column(length = 100)
     private String codePrd; // Code Prd
@@ -16,4 +21,6 @@ public class ProductId {
 
     @Column(length = 50)
     private String cin;
+
+    private Long numero;
 }

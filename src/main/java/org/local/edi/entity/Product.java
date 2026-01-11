@@ -17,8 +17,27 @@ import java.time.LocalDateTime;
 @Builder
 public class Product {
 
-    @EmbeddedId
-    private ProductId id;
+    // use sequence id for high-performance batch inserts (IDENTITY disables batching)
+    @Id
+    @SequenceGenerator(name = "product_seq", sequenceName = "product_seq", allocationSize = 2000)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "product_seq")
+    private Long id;
+
+    // identifier parts kept as regular columns
+    @Column(length = 100)
+    private String codePrd;
+
+    @Column(length = 50)
+    private String po1;
+
+    @Column(length = 50)
+    private String poli02;
+
+    @Column(length = 50)
+    private String cin;
+
+    // sequential number per import (kept as regular column)
+    private Long numero;
 
     @Column(length = 100)
     private String cat;

@@ -3,6 +3,7 @@ package org.local.edi.mapper;
 import org.apache.commons.csv.CSVRecord;
 import org.local.edi.dto.ProductImportDto;
 import org.local.edi.entity.Product;
+import org.local.edi.entity.ProductId;
 import org.local.edi.utils.CsvHelperUtils;
 
 public final class ProductMapper {
@@ -54,13 +55,75 @@ public final class ProductMapper {
                 .cPaiement(CsvHelperUtils.optional(r, "C Paiement"))
                 .periodicitePaiement(CsvHelperUtils.optional(r, "Périodicité de paiement"))
                 // beneficiary fields: match exact CSV headers from sample
-                .nomBenef(CsvHelperUtils.optional(r, "Nom bénéf"))
-                .prenomBenef(CsvHelperUtils.optional(r, "Prénom bénéf"))
+                .nomBenef(CsvHelperUtils.optional(r, "Nom bénéfic"))
+                .prenomBenef(CsvHelperUtils.optional(r, "Prénom bénéfic"))
                 .lienParente(CsvHelperUtils.optional(r, "Lien parenté"))
-                .dateNaiBenef(CsvHelperUtils.toLocalDateOrNull(r, "Date nai bénéf"))
+                .dateNaiBenef(CsvHelperUtils.toLocalDateOrNull(r, "Date nai bénéfic"))
                 .numeroCinBenef(CsvHelperUtils.optional(r, "N°cin bénéficiaire"))
                 .adresseBenef(CsvHelperUtils.optional(r, "Adresse bénéf"))
                 .telephoneBenef(CsvHelperUtils.optional(r, "Telephone bénéficiaire"))
                 .build();
+    }
+
+    public static Product toEntity(ProductImportDto dto) {
+        if (dto == null) return null;
+        Product p = new Product();
+
+
+        p.setCat(dto.getCat());
+        p.setCiv(dto.getCiv());
+        p.setNomAffilie(dto.getNomAffilie());
+        p.setPrenomAffilie(dto.getPrenomAffilie());
+        p.setDateNais(dto.getDateNais());
+        p.setNAffilie(dto.getNAffilie());
+
+        p.setS(dto.getS());
+        p.setSt(dto.getSt());
+        p.setCodeProfession(dto.getCodeProfession());
+        p.setAdress1(dto.getAdress1());
+        p.setAdress2(dto.getAdress2());
+
+        p.setVille(dto.getVille());
+        p.setPays(dto.getPays());
+        p.setCompteBancaire(dto.getCompteBancaire());
+        p.setNDossierCredit(dto.getNDossierCredit());
+        p.setCapitalEmprunt(dto.getCapitalEmprunt());
+
+        p.setTauxInteret(dto.getTauxInteret());
+        p.setDateEffet(dto.getDateEffet());
+        p.setDureeRemb(dto.getDureeRemb());
+        p.setDiffere(dto.getDiffere());
+        p.setDateEch1(dto.getDateEch1());
+
+        p.setDateDernEch(dto.getDateDernEch());
+        p.setNTerme(dto.getNTerme());
+        p.setMntEcheance(dto.getMntEcheance());
+        p.setCrdResteDu(dto.getCrdResteDu());
+        p.setMtPrime(dto.getMtPrime());
+
+        p.setMntSurprime(dto.getMntSurprime());
+        p.setEchPrime(dto.getEchPrime());
+        p.setCapiRembAnti(dto.getCapiRembAnti());
+        p.setDateRembAnti(dto.getDateRembAnti());
+        p.setEtatDossier(dto.getEtatDossier());
+
+        p.setMotifRetDoss(dto.getMotifRetDoss());
+        p.setNbreImpayes(dto.getNbreImpayes());
+        p.setTauxComm(dto.getTauxComm());
+        p.setMtComm(dto.getMtComm());
+        p.setNationalite(dto.getNationalite());
+
+        p.setCPaiement(dto.getCPaiement());
+        p.setPeriodicitePaiement(dto.getPeriodicitePaiement());
+        p.setNomBenef(dto.getNomBenef());
+        p.setPrenomBenef(dto.getPrenomBenef());
+        p.setLienParente(dto.getLienParente());
+
+        p.setDateNaiBenef(dto.getDateNaiBenef());
+        p.setNumeroCinBenef(dto.getNumeroCinBenef());
+        p.setAdresseBenef(dto.getAdresseBenef());
+        p.setTelephoneBenef(dto.getTelephoneBenef());
+
+        return p;
     }
 }
