@@ -2,8 +2,6 @@ package org.local.edi.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.GenericGenerator;
-import org.local.edi.enums.ProductStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -11,11 +9,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(
-    name = "products",
-    indexes = {
-        @Index(name = "idx_product_code", columnList = "code", unique = true),
-        @Index(name = "idx_product_name", columnList = "name")
-    }
+    name = "products"
 )
 @Data
 @NoArgsConstructor
@@ -23,79 +17,143 @@ import java.time.LocalDateTime;
 @Builder
 public class Product {
 
-    // ---------- 1) Primary Key ----------
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    // ---------- 2) Business Identifiers ----------
-    @Column(nullable = false, unique = true, length = 50)
-    private String code;
-
-    @Column(nullable = false, length = 200)
-    private String name;
-
-    @Column(length = 2500)
-    private String description;
-
-    // ---------- 3) Pricing ----------
-    @Column(precision = 15, scale = 2, nullable = false)
-    private BigDecimal basePrice;
-
-    @Column(precision = 15, scale = 2)
-    private BigDecimal discountAmount;
-
-    @Column(precision = 5, scale = 2)
-    private BigDecimal discountRate;
-
-    @Column(length = 3)
-    private String currency;
-
-    // ---------- 4) Stock / Inventory ----------
-    private Integer stockQuantity;
-    private Integer stockMinimum;
-    private Integer stockMaximum;
-
-    // ---------- 5) Product Characteristics ----------
-    private Double weight;
-    private Double height;
-    private Double width;
-    private Double depth;
+    @EmbeddedId
+    private ProductId id;
 
     @Column(length = 100)
-    private String brand;
+    private String cat;
+
+    @Column(length = 10)
+    private String civ;
+
+    @Column(length = 200)
+    private String nomAffilie;
+
+    @Column(length = 200)
+    private String prenomAffilie;
+
+    private LocalDate dateNais;
+
+    @Column(length = 50)
+    private String nAffilie;
+
+
+
+    @Column(length = 10)
+    private String s;
+
+    @Column(length = 10)
+    private String st;
 
     @Column(length = 100)
-    private String category;
+    private String codeProfession;
 
-    // ---------- 6) Status ----------
-    @Enumerated(EnumType.STRING)
-    @Column(length = 20)
-    private ProductStatus status;
+    @Column(length = 500)
+    private String adress1;
 
-    // ---------- 7) Dates ----------
-    private LocalDate manufacturingDate;
-    private LocalDate expiryDate;
+    @Column(length = 500)
+    private String adress2;
 
+    @Column(length = 200)
+    private String ville;
+
+    @Column(length = 100)
+    private String pays;
+
+    @Column(length = 100)
+    private String compteBancaire;
+
+    @Column(length = 100)
+    private String nDossierCredit;
+
+    @Column(precision = 18, scale = 2)
+    private BigDecimal capitalEmprunt;
+
+    @Column(precision = 10, scale = 5)
+    private BigDecimal tauxInteret;
+
+    private LocalDate dateEffet;
+
+    private Integer dureeRemb;
+
+    private Integer differe;
+
+    private LocalDate dateEch1;
+
+    private LocalDate dateDernEch;
+
+    private Integer nTerme;
+
+    @Column(precision = 18, scale = 2)
+    private BigDecimal mntEcheance;
+
+    @Column(precision = 18, scale = 2)
+    private BigDecimal crdResteDu;
+
+    @Column(precision = 18, scale = 2)
+    private BigDecimal mtPrime;
+
+    @Column(precision = 18, scale = 2)
+    private BigDecimal mntSurprime;
+
+    @Column(precision = 18, scale = 2)
+    private BigDecimal echPrime;
+
+    @Column(precision = 18, scale = 2)
+    private BigDecimal capiRembAnti;
+
+    private LocalDate dateRembAnti;
+
+    @Column(length = 100)
+    private String etatDossier;
+
+    @Column(length = 500)
+    private String motifRetDoss;
+
+    private Integer nbreImpayes;
+
+    @Column(precision = 10, scale = 5)
+    private BigDecimal tauxComm;
+
+    @Column(precision = 18, scale = 2)
+    private BigDecimal mtComm;
+
+    @Column(length = 50)
+    private String nationalite;
+
+    @Column(length = 50)
+    private String cPaiement;
+
+    @Column(length = 100)
+    private String periodicitePaiement;
+
+    @Column(length = 200)
+    private String nomBenef;
+
+    @Column(length = 200)
+    private String prenomBenef;
+
+    @Column(length = 100)
+    private String lienParente;
+
+    private LocalDate dateNaiBenef;
+
+    @Column(length = 100)
+    private String numeroCinBenef;
+
+    @Column(length = 500)
+    private String adresseBenef;
+
+    @Column(length = 100)
+    private String telephoneBenef;
+
+    // administrative
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    // ---------- 8) Flags ----------
-    private Boolean isActive;
-    private Boolean isTaxable;
-
-    // ---------- 9) Administrative ----------
-    @Column(length = 50)
-    private String createdBy;
-
-    @Column(length = 50)
-    private String updatedBy;
-
-    // ---------- 10) Lifecycle Callbacks ----------
     @PrePersist
     public void prePersist() {
         this.createdAt = LocalDateTime.now();
-        this.isActive = (this.isActive == null) ? Boolean.TRUE : this.isActive;
     }
 
     @PreUpdate

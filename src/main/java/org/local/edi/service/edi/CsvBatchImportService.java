@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 @RequiredArgsConstructor
 public class CsvBatchImportService {
 
-    private static final int DEFAULT_BATCH_SIZE = 2000;
+    private static final int DEFAULT_BATCH_SIZE = 6500;
     private static final int MAX_ERRORS_STORED = 500;
 
     private final JdbcTemplate jdbcTemplate;
@@ -69,6 +69,7 @@ public class CsvBatchImportService {
                         .setHeader()             // first row = header
                         .setSkipHeaderRecord(true)
                         .setTrim(true)
+                        .setDelimiter(';')       // use semicolon-delimited CSV (matches provided file)
                         .build()
                         .parse(reader)
         ) {

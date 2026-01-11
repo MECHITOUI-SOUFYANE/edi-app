@@ -9,9 +9,4 @@ import java.util.Optional;
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    // Find product by business code
-    Optional<Product> findByCode(String code);
-
-    // Check existence
-    boolean existsByCode(String code);
 }
